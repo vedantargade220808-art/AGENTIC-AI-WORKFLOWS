@@ -81,7 +81,7 @@ These graphs are orchestrated, not unconstrained agents. The sequential and RAG 
 | --- | --- | --- | --- | --- | --- |
 | Sequential Workflow | Script Studio | Fixed editor → writer → translator chain | Turn rough notes into polished, readable copy | [01.sequentional_workflow.py](01.sequentional_workflow.py) | [02.sequentional_workflow_UI.py](02.sequentional_workflow_UI.py) |
 | Parallel Workflow | Content Safety Studio | Three fan-out checks; reducer merges scores | Run several independent first-pass content checks | [03.parallel_workflow.py](03.parallel_workflow.py) | [04.parallel_workflow_UI.py](04.parallel_workflow_UI.py) |
-| Conditional RAG Workflow | Campus AI | Classify → academic, fee, or general route → answer | Answer college questions from the relevant handbook or fee PDF | [05.conditional_ workflow.py](05.%20conditional_%20workflow.py) | [06.conditional_rag_UI.py](06.conditional_rag_UI.py) |
+| Conditional RAG Workflow | Campus AI | Classify → academic, fee, or general route → answer | Answer college questions from the relevant handbook or fee PDF | [05.conditional_ workflow.py](05.conditional_%20workflow.py) | [06.conditional_rag_UI.py](06.conditional_rag_UI.py) |
 | Iterative Workflow | LinkedIn Post Studio | Optional tool call → draft → review → revise or stop | Refine a professional post against explicit editorial criteria | [07.iterative_workflow.py](07.iterative_workflow.py) | [08.iterative_workflow_UI.py](08.iterative_workflow_UI.py) |
 | Human-in-the-Loop Workflow | Human Review Studio | Draft → interrupt for decision → approve or revise | Require a person to approve generated copy before completion | [09.humanintheloop.py](09.humanintheloop.py) | [10.humanintheloop_UI.py](10.humanintheloop_UI.py) |
 
@@ -148,10 +148,9 @@ graph TD
     Start([START]) --> Toxicity[toxicity_node: score toxicity]
     Start --> Copyright[copyright_check: estimate originality risk]
     Start --> Culture[culture_node: score cultural insensitivity]
-    Toxicity --> Merge[(safety_scores reducer)]
-    Copyright --> Merge
-    Culture --> Merge
-    Merge --> End([END])
+    Toxicity --> End([END])
+    Copyright --> End
+    Culture --> End
 ```
 
 | Node | Responsibility |
@@ -227,7 +226,7 @@ graph TD
 
 **Limitations:** The knowledge base is limited to the two bundled PDFs and their readable text. Indexing and local embeddings require Ollama. A classifier can route incorrectly, and retrieval/LLM answers are not guaranteed to be complete or correct. General queries use model knowledge rather than the PDFs.
 
-**Files:** [Workflow source](05.%20conditional_%20workflow.py) · [Streamlit UI](06.conditional_rag_UI.py)
+**Files:** [Workflow source](05.conditional_%20workflow.py) · [Streamlit UI](06.conditional_rag_UI.py)
 
 **Run:** `python -m streamlit run 06.conditional_rag_UI.py`
 
